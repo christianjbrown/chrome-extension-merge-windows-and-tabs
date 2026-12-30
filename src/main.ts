@@ -43,7 +43,7 @@ const controller = new MergeController(
   ),
   new ToolbarIndicator(chrome.action),
   IDLE_LOOK,
-  new FailedLook(),
+  new FailedLook(console),
 );
 const toolbarScheme = new ToolbarScheme(
   new SchemeStore(chrome.storage.local, UNKNOWN_SCHEME),
