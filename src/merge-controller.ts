@@ -1,3 +1,4 @@
+import { UserFacingError } from "./plain-words";
 import type { FailureLook, Look } from "./looks";
 import type { MergeIndicator } from "./merge-indicator";
 import type { Merger } from "./merger";
@@ -11,7 +12,7 @@ const NO_WINDOW_MESSAGE = "This window cannot take other windows' tabs";
 // The window the tab was clicked in, which Chrome leaves out for some tabs.
 function windowOf(tab: ClickedTab): number {
   if (tab.windowId === undefined) {
-    throw new Error(NO_WINDOW_MESSAGE);
+    throw new UserFacingError(NO_WINDOW_MESSAGE);
   }
   return tab.windowId;
 }

@@ -1,3 +1,4 @@
+import { UserFacingError } from "./plain-words";
 import { NORMAL_WINDOW, type BrowserWindow } from "./browser-windows";
 import type { MergeTargets } from "./merge-targets";
 
@@ -16,7 +17,7 @@ export class OrdinaryTargets implements MergeTargets {
   donorsFor(windows: BrowserWindow[], targetId: number): BrowserWindow[] {
     const target = windows.find(ordinaryWithId(targetId));
     if (target === undefined) {
-      throw new Error(POPUP_TARGET_MESSAGE);
+      throw new UserFacingError(POPUP_TARGET_MESSAGE);
     }
     return windows.filter(
       (window) =>

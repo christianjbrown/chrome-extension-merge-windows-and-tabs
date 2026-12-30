@@ -109,7 +109,7 @@ describe("service worker", () => {
 
     await vi.waitFor(() => {
       expect(chrome.action.setTitle).toHaveBeenCalledWith({
-        title: "Merge failed: Tabs cannot be edited",
+        title: "Merge failed: Something went wrong, please try again",
       });
     });
     expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ text: "!" });
